@@ -33,4 +33,4 @@ I implemented a robust **Graceful Degradation** mechanism inside the service lay
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/YOUR_USERNAME/financial-dashboard.git](https://github.com/YOUR_USERNAME/financial-dashboard.git)
+   git clone [https://github.com/legp90/financial-dashboard.git](https://github.com/legp90/financial-dashboard.git)
