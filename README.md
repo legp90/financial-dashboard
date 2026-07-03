@@ -3,7 +3,9 @@
 FinTrack Live is a high-performance, fault-tolerant financial analytics dashboard built to monitor cryptocurrency market trends in real-time. This application demonstrates advanced frontend architecture patterns, strict asynchronous state control, and resilient data layers.
 
 ## 🚀 Live Demo
-*Link your deployed Vercel URL here once ready*
+
+Explore the production-ready financial dashboard live here:
+👉 **[FinTrack Live Deployment](https://financial-dashboard-topaz-eta.vercel.app/)**
 
 ## 🛠️ Tech Stack & Architecture
 
