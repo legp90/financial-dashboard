@@ -70,7 +70,7 @@ export const CryptoChart = ({ coinId, coinName }: CryptoChartProps) => {
               contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '0.75rem' }}
               labelStyle={{ color: '#94a3b8', fontWeight: 'bold' }}
               itemStyle={{ color: '#10b981' }}
-              formatter={(value: number) => [`$${value.toLocaleString()}`, 'Price']}
+              formatter={(value: any) => [`$${Number(value).toLocaleString()}`, 'Price']}
             />
             <Area 
               type="monotone" 
