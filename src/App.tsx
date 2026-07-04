@@ -7,8 +7,6 @@ function App() {
   // 1. Hooks and core states
   const { data: coins, loading, error, refetch } = useCryptoData('usd');
   const [selectedCoin, setSelectedCoin] = useState({ id: 'bitcoin', name: 'Bitcoin' });
-  
-  // NEW: State to store the user's search input
   const [searchQuery, setSearchQuery] = useState('');
 
   // 2. CONTROL DE ESTADO: Loading state UI
@@ -40,14 +38,16 @@ function App() {
     );
   }
 
-  // NEW LÓGICA: Filter assets based on search query (by Name or Symbol)
+  // Filter assets based on search query (by Name or Symbol)
   const filteredCoins = coins?.filter((coin) =>
     coin.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     coin.symbol.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans">
+    // CORRECCIÓN 1: Agregamos 'overflow-x-hidden' y 'w-full' para asegurar contención absoluta
+    <div className="min-h-screen w-full bg-slate-950 text-slate-100 font-sans overflow-x-hidden">
+      
       {/* Top Navbar */}
       <header className="border-b border-slate-800 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -62,10 +62,13 @@ function App() {
           
           <button
             onClick={refetch}
-            className="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium py-2 px-4 rounded-lg transition-all border border-slate-700"
+            // CORRECCIÓN 2: Ajustamos el padding horizontal (px-3 en móvil, px-4 en escritorio)
+            className="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium py-2 px-3 sm:px-4 rounded-lg transition-all border border-slate-700"
           >
             <RefreshCw size={16} />
-            Refresh Data
+            {/* CORRECCIÓN 3: Texto responsivo inteligente para ahorrar valioso espacio en móviles */}
+            <span className="hidden sm:inline">Refresh Data</span>
+            <span className="sm:hidden">Refresh</span>
           </button>
         </div>
       </header>
@@ -78,7 +81,7 @@ function App() {
         </div>
 
         {/* Dynamic Analytics Chart Component */}
-        <div className="mb-10">
+        <div className="mb-10 w-full overflow-hidden">
           <CryptoChart coinId={selectedCoin.id} coinName={selectedCoin.name} />
         </div>
 
@@ -89,7 +92,7 @@ function App() {
             <p className="text-xs text-slate-500">Select any asset to dynamically update the analytical chart performance.</p>
           </div>
 
-          {/* NEW: Clean, Styled Search Input Box */}
+          {/* Clean, Styled Search Input Box */}
           <div className="relative w-full md:w-80">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
               <Search size={18} />
@@ -104,7 +107,7 @@ function App() {
           </div>
         </div>
 
-        {/* NEW: Empty Search State UI */}
+        {/* Empty Search State UI */}
         {filteredCoins && filteredCoins.length === 0 && (
           <div className="text-center py-12 border border-dashed border-slate-800 rounded-xl bg-slate-900/20">
             <p className="text-slate-400 text-sm">No assets match your search criteria: "{searchQuery}"</p>
