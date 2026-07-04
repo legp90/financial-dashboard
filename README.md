@@ -31,8 +31,21 @@ I implemented a robust **Graceful Degradation** mechanism inside the service lay
 - Instead of crashing the UI or showing a dead end, the service logs a non-blocking `console.warn` and smoothly switches to high-quality internal **Analytical Mock Data**.
 - This guarantees **100% application uptime and an uninterrupted user experience**, demonstrating production-ready engineering.
 
-## 🔧 Installation & Local Setup
+## 🔧 Installation and Local Setup
 
-1. Clone the repository:
+Follow these steps to run the application locally:
+
+1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/legp90/financial-dashboard.git](https://github.com/legp90/financial-dashboard.git)
+   git clone https://github.com/legp90/financial-dashboard.git
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
